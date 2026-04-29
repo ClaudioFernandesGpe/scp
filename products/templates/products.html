@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Produtos (SCP)</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <!-- <style>
+        body {
+            font-family: "Instrument Sans", sans-serif;
+            font-optical-sizing: auto;
+            background-color: #121212;
+            color: #fcfcfc;
+        }
+
+        h1 {
+            text-align: center;
+            padding-block: 2rem;
+            font-size: 3rem;
+        }
+    </style> -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</head>
+
+<body class="bg-dark text-light">
+    <section class="container py-4">
+        <h1 class="py-3 text-center fw-bold text-warning">Sistema de Cadastro de Produtos (SCP)</h1>
+        <table class="table table-dark table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Produto</th>
+                    <th scope="col">Descrição</th>
+                    <th scope="col">Categoria</th>
+                    <th scope="col">Marca</th>
+                    <th scope="col">Preço</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <th scope="row">{{ product.title }}</th>
+                    <th>{{product.description}}</th>
+                    <th>{{product.category}}</th>
+                    <th>{{product.brand}}</th>
+                    <th>R$ {{ product.price }}</th>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+</body>
+
+</html>
